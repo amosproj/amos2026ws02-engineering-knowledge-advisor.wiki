@@ -50,3 +50,6 @@ GitHub Actions automates verification and image publishing across two main workf
   - The VPS staging environment runs a watch service that continuously monitors the team's Docker Hub registry
   - Whenever updated service images are published to Docker Hub, the watch service automatically pulls the new images and redeploys the containers on the staging server
 - **Manual Staging Prerequisites:** Initial setup or infrastructure changes require copying the staging `docker-compose` configuration onto the VPS and manually configuring the staging/production `.env` secrets
+
+# Staging Recovery / Rollback Strategy
+The staging environment does not support a direct rollback to a previously deployed version. Instead, recovery from a faulty deployment is performed by creating and publishing a new release or release candidate containing the necessary fixes.
