@@ -253,9 +253,9 @@ If the application cannot start because port `8080` is occupied, check which pro
 ### Environment configuration errors
 
 Make sure:
-- The `.env` file exists in the repository root.
-- All required environment variables are configured.
-- Variable names match those referenced in `compose.yaml`.
+- The `.env` file exists in the repository root
+- All required environment variables are configured
+- Variable names match those referenced in `compose.yaml`
 
 For more information, see the [Docker Compose documentation](https://docs.docker.com/compose/).
 
