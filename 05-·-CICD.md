@@ -1,3 +1,5 @@
+https://github.com/user-attachments/assets/f2ef7ee5-257a-4a13-8c14-6292911ef833
+
 # Build process
 1. **Clone & Branch Setup:** Clone the repository (`https://github.com/amosproj/amos2026ws02-engineering-knowledge-advisor`) and switch to the `dev` branch
 2. **Environment Configuration:** Copy `.env.example` to `.env` and populate the required environment variables and secrets (e.g. database credentials, S3 storage keys, and LLM provider configuration)
