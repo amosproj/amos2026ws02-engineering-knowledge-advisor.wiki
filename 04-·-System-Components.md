@@ -13,6 +13,7 @@
 | Python dependency management | uv                       | Manages backend dependencies and the lockfile |
 | CAD file parsing             | cadquery-ocp             | Parses STEP files & extracts structure        |
 
+# System Components
 The Engineering Knowledge Advisor uses a containerized service architecture orchestrated via Docker Compose which include the following services.
 
 # Web Frontend (`web`)
