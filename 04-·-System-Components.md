@@ -20,7 +20,7 @@ The Engineering Knowledge Advisor uses a containerized service architecture orch
     - Planned retrieval layer that will combine relational machine hierarchies, metadata filters, and `pgvector` similarity search (RAG / knowledge-graph retrieval) to supply grounded engineering context to the LLM Adapter
 - **Key Technologies:** Python, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2, `httpx`, and `boto3`
 
-# CAD File Worker Service (`worker`)
+# CAD File Worker Service (`cad-file-worker`)
 - **Responsibilities:**
   - Runs as a dedicated background worker service built from the backend codebase to handle compute-intensive 3D CAD processing asynchronously without blocking API requests
   - Reads uploaded 3D CAD exchange files (`.stp` / `.step`) from object storage and extracts the assembly hierarchy and component metadata
@@ -40,7 +40,7 @@ The Engineering Knowledge Advisor uses a containerized service architecture orch
   - Provides vector storage capabilities via `pgvector` to support semantic retrieval once the Knowledge Retrieval layer is implemented
 - **Key Technologies:** PostgreSQL with `pgvector` extension
 
-# Object Storage (`storage`)
+# Object Storage (`minio`)
 - **Responsibilities:**
   - Stores raw uploaded CAD files and derived 3D mesh/visualization artifacts
 - **Key Technologies:** MinIO
