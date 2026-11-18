@@ -14,8 +14,6 @@ Pre-commit hooks run automatically whenever a developer attempts to commit chang
 - **Code Quality:** Runs linting and auto-formatting checks (`eslint` / `prettier` on `web`, and Python linters/formatters on `api`) before allowing the commit to proceed
 - **Automated Test Execution:** Runs `pytest` across backend services (including the LLM adapter integration and CAD file parser)
 
-*Planned Improvement:* Shift auto-fixable formatting and linting away from blocking local pre-commit hooks into automated CI checks to streamline local commits.
-
 # Testing
 - **Backend Integration Tests (`pytest`):**
   - Located in the `api` directory, covering core services such as the CAD file parser (`cadquery-ocp`) and LLM adapter integration
