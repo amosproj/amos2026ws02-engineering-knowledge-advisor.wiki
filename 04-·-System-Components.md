@@ -1,5 +1,3 @@
-# System Components
-
 The Engineering Knowledge Advisor uses a containerized service architecture orchestrated via Docker Compose which include the following services:
 
 # Web Frontend (`web`)
