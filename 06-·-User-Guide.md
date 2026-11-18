@@ -25,4 +25,4 @@
 *Note:* Knowledge items are **machine-scoped**—they apply specifically to the concrete machine where they were recorded, as the rationale for using a component can differ across projects
 
 ### Search & AI Chat Assistant _(not implemented yet)_
-* Future releases will enable searching across all machines, metadata, and knowledge items, as well as querying the knowledge base in natural language via an integrated open-source LLM chat assistant.
+Future releases will enable searching across all machines, metadata, and knowledge items, as well as querying the knowledge base in natural language via an integrated open-source LLM chat assistant.
