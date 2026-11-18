@@ -34,13 +34,13 @@ The Engineering Knowledge Advisor uses a containerized service architecture orch
   - Applies versioned database schema migrations and enables required extensions (such as `pgvector`) on startup before the API and worker services accept traffic
 - **Key Technologies:** Python, Alembic, SQLAlchemy 2, and `psycopg`
 
-# Relational & Vector Database (`PostgreSQL + pgvector`)
+# Relational & Vector Database (`db`)
 - **Responsibilities:**
   - Persists imported machine trees, element hierarchies, metadata, function tags, and machine-scoped knowledge items
   - Provides vector storage capabilities via `pgvector` to support semantic retrieval once the Knowledge Retrieval layer is implemented
 - **Key Technologies:** PostgreSQL with `pgvector` extension
 
-# Object Storage (`S3-Compatible Storage (MinIO)`)
+# Object Storage (`storage`)
 - **Responsibilities:**
   - Stores raw uploaded CAD files and derived 3D mesh/visualization artifacts
 - **Key Technologies:** MinIO
