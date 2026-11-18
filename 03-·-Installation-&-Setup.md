@@ -6,8 +6,8 @@ The recommended setup uses Docker Compose to start all required services. This m
 
 Before getting started, make sure you have installed:
 
-- **Git** – for cloning and managing the repository.
-- **Docker Desktop** (Windows/macOS) or **Docker Engine** with the Docker Compose plugin (Linux).
+- **Git** – for cloning and managing the repository
+- **Docker Desktop** (Windows/macOS) or **Docker Engine** with the Docker Compose plugin (Linux)
 - At least 8GB of RAM
 
 Verify your installations:
