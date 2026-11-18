@@ -2,6 +2,8 @@ This guide explains how to set up and run the Engineering Knowledge Advisor loca
 
 The recommended setup uses Docker Compose to start all required services. This means you do not need to install Python, Node.js, PostgreSQL, or MinIO separately.
 
+https://github.com/user-attachments/assets/f2ef7ee5-257a-4a13-8c14-6292911ef833
+
 ## Prerequisites
 
 Before getting started, make sure you have installed:
