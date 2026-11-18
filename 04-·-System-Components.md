@@ -1,6 +1,4 @@
-The Engineering Knowledge Advisor uses a containerized service architecture orchestrated via Docker Compose which include the following services.
-
-## Technology Stack Overview
+# Technology Stack Overview
 
 | Component                    | Technology               | Purpose                                       |
 | ---------------------------- | ------------------------ | --------------------------------------------- |
@@ -14,6 +12,8 @@ The Engineering Knowledge Advisor uses a containerized service architecture orch
 | Orchestration                | Docker Compose           | Configures and connects the services          |
 | Python dependency management | uv                       | Manages backend dependencies and the lockfile |
 | CAD file parsing             | cadquery-ocp             | Parses STEP files & extracts structure        |
+
+The Engineering Knowledge Advisor uses a containerized service architecture orchestrated via Docker Compose which include the following services.
 
 # Web Frontend (`web`)
 - **Responsibilities:**
