@@ -1,4 +1,19 @@
-The Engineering Knowledge Advisor uses a containerized service architecture orchestrated via Docker Compose which include the following services:
+The Engineering Knowledge Advisor uses a containerized service architecture orchestrated via Docker Compose which include the following services.
+
+## Technology Stack Overview
+
+| Component                    | Technology               | Purpose                                       |
+| ---------------------------- | ------------------------ | --------------------------------------------- |
+| Frontend                     | React, TypeScript, Vite  | Web user interface                            |
+| Web server                   | Nginx                    | Serves the frontend and forwards API requests |
+| Backend                      | Python, FastAPI, Uvicorn | REST API                                      |
+| Database                     | PostgreSQL 16            | Persistent relational data                    |
+| Vector search                | pgvector                 | Foundation for vector similarity search       |
+| Object storage               | MinIO                    | Local S3-compatible document storage          |
+| Containerization             | Docker                   | Builds and runs application containers        |
+| Orchestration                | Docker Compose           | Configures and connects the services          |
+| Python dependency management | uv                       | Manages backend dependencies and the lockfile |
+| CAD file parsing             | cadquery-ocp             | Parses STEP files & extracts structure        |
 
 # Web Frontend (`web`)
 - **Responsibilities:**
