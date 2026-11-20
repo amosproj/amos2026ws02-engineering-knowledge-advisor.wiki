@@ -253,4 +253,4 @@ For more information, see the [Docker Compose documentation](https://docs.docker
 
 ---
 
-For more information about the individual components, continue with the [System Components](04 · System-Components) documentation.
+For more information about the individual components, continue with the [System Components](https://github.com/amosproj/amos2026ws02-engineering-knowledge-advisor/wiki/04-%C2%B7-System-Components) documentation.
