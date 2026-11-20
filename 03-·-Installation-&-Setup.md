@@ -10,14 +10,6 @@ Before getting started, make sure you have installed:
 - **Docker Desktop** (Windows/macOS) or **Docker Engine** with the Docker Compose plugin (Linux)
 - At least 8GB of RAM
 
-Verify your installations:
-
-```bash
-git --version
-docker --version
-docker compose version
-```
-
 Make sure Docker is running before continuing.
 
 ## 1. Clone the Repository
