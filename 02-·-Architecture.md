@@ -21,6 +21,7 @@ Docker Compose connects and orchestrates these services in the local and staging
 ## 3. High-Level System Architecture
 
 ```mermaid
+
 flowchart TB
     User([Engineer]) --> Browser["Browser"]
 
@@ -45,16 +46,16 @@ flowchart TB
             DB[("PostgreSQL<br/>Application Data + pgvector")]
             MinIO[("MinIO<br/>CAD Files + Derived Artifacts")]
 
-            Nginx -->|"Frontend requests"| Frontend
-            Nginx -->|"API requests /api/*"| API
-            Frontend -->|"API calls"| API
+            Nginx <-->|"Frontend HTTP request / response"| Frontend
+            Nginx <-->|"API HTTP request / response"| API
+            Frontend <-->|"API requests / responses"| API
 
-            API -->|"Dispatches CAD processing task"| Worker
-            API -->|"Read / write structured data"| DB
-            API -->|"Store / retrieve objects"| MinIO
+            API <-->|"Task dispatch / processing status"| Worker
+            API <-->|"SQL queries / results"| DB
+            API <-->|"Object operations"| MinIO
 
-            Worker -->|"Read source CAD / write results"| MinIO
-            Worker -->|"Persist extracted structures"| DB
+            Worker <-->|"Read source CAD / write results"| MinIO
+            Worker <-->|"SQL queries / results"| DB
 
             Migrate -->|"Apply schema migrations"| DB
         end
@@ -82,10 +83,8 @@ flowchart TB
         end
     end
 
-    Browser -->|"HTTP / HTTPS"| Nginx
-    Frontend -->|"Frontend application response"| Nginx
-    Nginx -->|"Returns response"| Browser
-    Adapter --> ProviderConnection
+    Browser <-->|"HTTP / HTTPS request / response"| Nginx
+    Adapter <-->|"Inference request / response"| ProviderConnection
 
     style Layout fill:none,stroke:none
 
@@ -98,6 +97,7 @@ flowchart TB
     class Nginx,Frontend,API,Adapter,Worker,Migrate service
     class DB,MinIO data
     class ProviderConnection,OpenAI,Anthropic,Google,Mistral,Ollama,Azure,Hetzner provider
+
 ```
 
 The diagram shows the logical service relationships. It is not a deployment topology or a statement that every optional feature is complete. The browser communicates with the application through the web entry point; backend services communicate with PostgreSQL and MinIO over the internal service network.
