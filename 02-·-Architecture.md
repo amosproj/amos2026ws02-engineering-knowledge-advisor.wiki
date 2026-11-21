@@ -160,9 +160,9 @@ The backend contains an LLM adapter boundary intended to decouple application lo
 
 The planned knowledge-retrieval path is intended to combine:
 
-- relational machine and element hierarchy data,
-- metadata-based filtering,
-- vector similarity search using `pgvector`,
+- relational machine and element hierarchy data
+- metadata-based filtering
+- vector similarity search using `pgvector` and lexical search using `pg_trgm`
 - relevant engineering knowledge supplied as context to the LLM adapter
 
 The retrieval layer is documented as a placeholder and is not yet implemented. The presence of `pgvector` in the database does not, by itself, mean that embeddings are being generated or semantic retrieval is operational. See [System Components](04-%C2%B7-System-Components) and [User Guide](06-%C2%B7-User-Guide) for feature status.
@@ -184,7 +184,7 @@ The API and worker access these stores from inside the container network. The br
 
 Docker Compose defines the services, their configuration, dependencies, network, and persistent volumes. The migration step is part of service initialization; the API and worker depend on the database being initialized before they process application work.
 
-The project also has a staging deployment and automated image publishing process. Operational instructions, environment variables, startup commands, and deployment/rollback procedures are deliberately maintained in [Installation & Setup](03-%C2%B7-Installation-%26-Setup) and [CI/CD](05-%C2%B7-CICD), rather than duplicated here.
+The project also has a staging deployment and automated image publishing process. Operational instructions, environment variables, startup commands, and deployment/rollback procedures are documented in [Installation & Setup](03-%C2%B7-Installation-%26-Setup) and [CI/CD](05-%C2%B7-CICD).
 
 ## 8. Architectural Rationale
 
@@ -194,5 +194,3 @@ The current structure supports the project's engineering-knowledge use case thro
 - **Asynchronous CAD processing:** Heavy file parsing is handled by a worker instead of blocking normal API requests
 - **Structured and binary storage separation:** PostgreSQL manages queryable application data while MinIO stores large source and derived files
 - **Provider-independent LLM integration:** The adapter boundary is intended to reduce coupling between application logic and a particular LLM provider
-- **Incremental extensibility:** The existing services provide a foundation for future knowledge retrieval and AI-assisted workflows without requiring those planned capabilities to be treated as already implemented
-
