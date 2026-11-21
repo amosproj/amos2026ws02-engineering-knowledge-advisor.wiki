@@ -21,7 +21,7 @@ Docker Compose connects and orchestrates these services in the local and staging
 ```mermaid
 
 flowchart TB
-    User([Engineer]) --> Browser["Browser"]
+    User([Domain Expert]) --> Browser["Browser"]
 
     subgraph Layout[" "]
         direction LR
