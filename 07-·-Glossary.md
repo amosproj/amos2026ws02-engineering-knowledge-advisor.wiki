@@ -34,7 +34,7 @@
 | Global rules | General engineering rules, standards, regulations or design guidelines that apply across multiple machines or assemblies rather than to one specific element. |
 | Guarding | The safety enclosure assembly (fences, doors, housing). |
 | Hierarchy-based classification | Deciding whether an element is machine, assembly or part from its position in the structure (and from 'bought as one item'), not from its ID. Default rule, because naming schemes differ between sites. |
-| Inventor assembly file | Autodesk Inventor file of an assembly (.iam). Industry partner Nuremberg's native assembly format. |
+| Inventor assembly file | Autodesk Inventor file of an assembly (.iam). |
 | Inventor part file | Autodesk Inventor file of one part (.ipt). Holds the part's iProperties. |
 | Inventory number | ID that ties the overview assembly to one physical machine (or project number if no inventory number exists). |
 | iProperties | Metadata fields stored in Inventor files that feed the BOM: material, part number, description, order no./dimensions, comment/manufacturer, spare part, wear part. |
@@ -55,7 +55,7 @@
 | Mechanical BOM | BOM of the mechanical design. Includes electrical components mounted directly in mechanical assemblies (sensors, motors, cable chains). |
 | Metadata enrichment | Adding descriptive data (names, tags, properties) to elements to make them findable. |
 | Module | Term used by industry partner in the meeting for an assembly directly below the machine. |
-| Naming-based classification | Using drawing-number rules to confirm or correct the hierarchy-based classification, e.g. when parts are missing from an upload. Nuremberg only. |
+| Naming-based classification | Using drawing-number rules to confirm or correct the hierarchy-based classification, e.g. when parts are missing from an upload.|
 | Occurrence number | Suffix ':1', ':2' ... that numbers multiple placements of the same part or assembly in a CAD model. Identical occurrences share the ID before the colon. |
 | One-off solution | A machine designed for one customer/use case by adapting existing designs. The use case the product supports. |
 | Order number | The supplier's catalogue number used to buy a purchased part. |
@@ -83,7 +83,6 @@
 | Sub-assembly | An assembly built into another assembly. Industry partner limits nesting of sub-assemblies to one level, but the team must accept any depth. |
 | Sub-module | Any assembly between a module and a part. |
 | Teamcenter | Siemens PLM database; mentioned by industry partner as a possible future solution for unique part IDs. |
-| Vault | Autodesk Vault, industry partner Nuremberg's product data management system where released CAD data is stored. |
 | Where-used search | Finding all machines that contain an element with the same ID. Planned for later. |
 | Working assembly | An assembly built only for function or collision analysis, combining existing main/sub-assemblies. Not a real part of the machine structure; the CAD import should ignore it to avoid duplicate branches. |
 | Workpiece | What the machine produces or processes. Workpiece models are in the CAD file for reference but are not part of the machine. |
