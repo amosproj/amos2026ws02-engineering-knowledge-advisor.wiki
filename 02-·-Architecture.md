@@ -25,7 +25,7 @@ flowchart TB
     User([Engineer]) --> Browser["Browser"]
 
     subgraph Runtime["Docker Compose Environment"]
-        Nginx["Web Server / Nginx"]
+        Nginx["Web Frontend / Nginx"]
 
         subgraph Backend["Backend API Container"]
             API["FastAPI Application"]
