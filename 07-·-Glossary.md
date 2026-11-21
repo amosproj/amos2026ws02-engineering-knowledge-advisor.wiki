@@ -20,7 +20,7 @@
 | Design reuse | Taking an existing assembly or part into a new machine by copy-paste. The copy may keep its old ID or get a new one; there is no central library reference. |
 | Domain expert | Person with engineering knowledge about a machine (usually its design engineer) whose knowledge is captured. |
 | Drawing | 2D technical drawing derived from the 3D model (.idw). Not an input for the product. |
-| Drawing number | Industry partner identifier of an assembly or part: type code + counter + plant letter + variant number + G-number. |
+| Drawing number | Industry partner identifier of an assembly or part. |
 | Duplicate linking | Marking two elements in different machines as the same physical design despite different IDs. Industry partner rates it 'the last 0.5%'. |
 | Electrical BOM | BOM of the electrical design (control cabinet, terminals, cables, switches). No item may appear in both BOMs. |
 | Element | Any item in the structure of a machine: the machine itself, an assembly or a part. Every element belongs to exactly one machine. |
