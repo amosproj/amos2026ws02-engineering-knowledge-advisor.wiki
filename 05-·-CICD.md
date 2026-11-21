@@ -47,7 +47,7 @@ GitHub Actions automates verification and image publishing across two main workf
 # Deployment
 - **Weekly Release & Tagging Cadence:**
   - Completed features are merged from `dev` into `main` on a weekly basis
-  - Releases are tagged as `sprint-XY-release-candidate`, smoke-tested on stage using the Bosch example CAD file, and finalized as `sprint-XY-release` after team approval (with milestone tags `mid-project-release` and `final-project-release` at major project checkpoints)
+  - Releases are tagged as `sprint-XY-release-candidate`, smoke-tested on stage using example CAD files, and finalized as `sprint-XY-release` after team approval (with milestone tags `mid-project-release` and `final-project-release` at major project checkpoints)
 - **Registry-Driven VPS Staging (`https://ek-advisor.com/`):**
   - The VPS staging environment runs a watch service that continuously monitors the team's Docker Hub registry
   - Whenever updated service images are published to Docker Hub, the watch service automatically pulls the new images and redeploys the containers on the staging server
