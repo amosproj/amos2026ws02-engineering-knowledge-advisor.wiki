@@ -24,45 +24,60 @@ Docker Compose connects and orchestrates these services in the local and staging
 flowchart TB
     User([Engineer]) --> Browser["Browser"]
 
-    subgraph Runtime["Docker Compose Environment"]
-        Nginx["Nginx Reverse Proxy"]
-        Frontend["Web Frontend"]
+    subgraph Layout[" "]
+        direction LR
 
-        subgraph Backend["Backend API Container"]
-            API["FastAPI Application"]
-            Adapter["LLM Adapter"]
-            API --> Adapter
+        subgraph Runtime["Docker Compose Environment"]
+            direction TB
+
+            Nginx["Nginx Reverse Proxy"]
+            Frontend["Web Frontend"]
+
+            subgraph Backend["Backend API Container"]
+                direction TB
+                API["FastAPI Application"]
+                Adapter["LLM Adapter"]
+                API --- Adapter
+            end
+
+            Worker["CAD File Worker<br/>including CAD Parser"]
+            Migrate["Database Migration Service<br/>Alembic"]
+            DB[("PostgreSQL<br/>Application Data + pgvector")]
+            MinIO[("MinIO<br/>CAD Files + Derived Artifacts")]
+
+            Nginx -->|"Frontend requests"| Frontend
+            Nginx -->|"API requests /api/*"| API
+            Frontend -->|"API calls via Nginx"| API
+
+            API -->|"Dispatches CAD processing task"| Worker
+            API -->|"Read / write structured data"| DB
+            API -->|"Store / retrieve objects"| MinIO
+
+            Worker -->|"Read source CAD / write results"| MinIO
+            Worker -->|"Persist extracted structures"| DB
+
+            Migrate -->|"Apply schema migrations"| DB
         end
 
-        Worker["CAD File Worker<br/>including CAD Parser"]
-        Migrate["Database Migration Service<br/>Alembic"]
-        DB[("PostgreSQL<br/>Application Data + pgvector")]
-        MinIO[("MinIO<br/>CAD Files + Derived Artifacts")]
+        subgraph Providers["LLM Providers / Inference Endpoints"]
+            direction TB
+            ProviderConnection["Provider Integrations"]
+            OpenAI["OpenAI"]
+            Anthropic["Anthropic"]
+            Google["Google Gemini"]
+            Mistral["Mistral"]
+            Ollama["Ollama"]
+            Azure["Azure OpenAI"]
+            Hetzner["Hetzner Inference<br/>Experimental"]
 
-        Nginx -->|"Frontend requests"| Frontend
-        Nginx -->|"API requests /api/*"| API
-
-        Frontend -->|"API calls (via Nginx)"| API
-
-        API -->|"Dispatches CAD processing task"| Worker
-        API -->|"Read / write structured data"| DB
-        API -->|"Store / retrieve objects"| MinIO
-
-        Worker -->|"Read source CAD / write results"| MinIO
-        Worker -->|"Persist extracted structures"| DB
-
-        Migrate -->|"Apply schema migrations"| DB
-    end
-
-    subgraph Providers["LLM Providers / Inference Endpoints"]
-        ProviderConnection["Provider Integrations"]
-        ProviderConnection --> OpenAI["OpenAI"]
-        ProviderConnection --> Anthropic["Anthropic"]
-        ProviderConnection --> Google["Google Gemini"]
-        ProviderConnection --> Mistral["Mistral"]
-        ProviderConnection --> Ollama["Ollama"]
-        ProviderConnection --> Azure["Azure OpenAI"]
-        ProviderConnection --> Hetzner["Hetzner Inference<br/>Experimental"]
+            ProviderConnection --> OpenAI
+            ProviderConnection --> Anthropic
+            ProviderConnection --> Google
+            ProviderConnection --> Mistral
+            ProviderConnection --> Ollama
+            ProviderConnection --> Azure
+            ProviderConnection --> Hetzner
+        end
     end
 
     Browser -->|"HTTP / HTTPS"| Nginx
