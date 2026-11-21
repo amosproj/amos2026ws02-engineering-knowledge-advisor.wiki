@@ -47,7 +47,7 @@ flowchart TB
 
             Nginx -->|"Frontend requests"| Frontend
             Nginx -->|"API requests /api/*"| API
-            Frontend -->|"API calls via Nginx"| API
+            Frontend -->|"API calls"| API
 
             API -->|"Dispatches CAD processing task"| Worker
             API -->|"Read / write structured data"| DB
