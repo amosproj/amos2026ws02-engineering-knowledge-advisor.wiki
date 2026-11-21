@@ -6,21 +6,12 @@ The recommended setup uses Docker Compose to start all required services. This m
 
 Before getting started, make sure you have installed:
 
-- **Git** – for cloning and managing the repository
 - **Docker Desktop** (Windows/macOS) or **Docker Engine** with the Docker Compose plugin (Linux)
 - At least 8GB of RAM
 
-Make sure Docker is running before continuing.
-
 ## 1. Clone the Repository
 
-Clone the project repository and navigate into the project directory:
-
-```bash
-git clone https://github.com/amosproj/amos2026ws02-engineering-knowledge-advisor.git
-
-cd amos2026ws02-engineering-knowledge-advisor
-```
+Clone the project repository and navigate into the project directory.
 
 ## 2. Configure Environment Variables
 
@@ -28,23 +19,7 @@ The application uses environment variables for local configuration.
 
 Create your local `.env` file by copying the provided `.env.example`:
 
-**Linux / macOS:**
-```bash
-cp .env.example .env
-```
-
-**Windows (PowerShell):**
-```powershell
-Copy-Item .env.example .env
-```
-
 Open the `.env` file and configure the required values.
-
-This file contains configuration for services such as:
-
-- PostgreSQL database
-- MinIO object storage
-- Frontend development mode
 
 ### Frontend Configuration
 
@@ -203,7 +178,7 @@ uv sync --directory apps/api
 Start the API using the project's configured development command:
 
 ```bash
-uv run --directory apps/api uvicorn main:app --reload --host 127.0.0.1 --port 8000
+uv run --project apps/api uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 The backend is then available at:
