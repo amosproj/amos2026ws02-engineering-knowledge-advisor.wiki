@@ -64,7 +64,6 @@ flowchart TB
 
         subgraph Providers["LLM Providers / Inference Endpoints"]
             direction TB
-            ProviderConnection["Provider Integrations"]
             OpenAI["OpenAI"]
             Anthropic["Anthropic"]
             Google["Google Gemini"]
@@ -73,7 +72,6 @@ flowchart TB
             Azure["Azure OpenAI"]
             Hetzner["Hetzner Inference<br/>Experimental"]
 
-            ProviderConnection --> OpenAI
             OpenAI ~~~ Anthropic
             Anthropic ~~~ Google
             Google ~~~ Mistral
@@ -84,7 +82,7 @@ flowchart TB
     end
 
     Browser <-->|"HTTP / HTTPS request / response"| Nginx
-    Adapter <-->|"Inference request / response"| ProviderConnection
+    Adapter <-->|"Inference request / response"| Providers
 
     style Layout fill:none,stroke:none
 
