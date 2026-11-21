@@ -22,35 +22,33 @@ Docker Compose connects and orchestrates these services in the local and staging
 
 ```mermaid
 flowchart TB
-    User([Engineer])
-    Browser["Browser"]
+    User([Engineer]) --> Browser["Browser"]
 
     subgraph Runtime["Docker Compose Environment"]
-        Nginx["Web / Nginx"]
-        API["Backend API"]
-        LLM["LLM Adapter"]
+        Nginx["Web Server / Nginx"]
+
+        subgraph Backend["Backend API Container"]
+            API["FastAPI Application"]
+            LLM["LLM Adapter"]
+            API --- LLM
+        end
+
         Worker["CAD File Worker"]
         Migrate["Database Migration Service<br/>Alembic"]
         DB[("PostgreSQL<br/>Application Data + pgvector")]
         MinIO[("MinIO<br/>CAD Files + Derived Artifacts")]
 
-        Browser -->|"HTTP / HTTPS"| Nginx
-        Nginx -->|"Serves frontend / proxies API"| Browser
-        Nginx -->|"/api/*"| API
-
-        API --- LLM
+        Nginx -->|"Proxies API requests"| API
         API -->|"Dispatches CAD processing task"| Worker
-
         API -->|"Read / write structured data"| DB
         API -->|"Store / retrieve objects"| MinIO
-
         Worker -->|"Read source CAD / write results"| MinIO
         Worker -->|"Persist extracted structures"| DB
-
         Migrate -->|"Apply schema migrations"| DB
     end
 
-    User --> Browser
+    Browser -->|"HTTP / HTTPS"| Nginx
+    Nginx -->|"Serves frontend assets"| Browser
 
     classDef client fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     classDef service fill:#fff3e0,stroke:#ef6c00,color:#4e342e
