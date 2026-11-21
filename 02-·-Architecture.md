@@ -25,38 +25,61 @@ flowchart TB
     User([Engineer]) --> Browser["Browser"]
 
     subgraph Runtime["Docker Compose Environment"]
-        Nginx["Web Frontend / Nginx"]
+        Nginx["Nginx Reverse Proxy"]
+        Frontend["Web Frontend"]
 
         subgraph Backend["Backend API Container"]
             API["FastAPI Application"]
-            LLM["LLM Adapter"]
-            API --- LLM
+            Adapter["LLM Adapter"]
+            API --> Adapter
         end
 
-        Worker["CAD File Worker"]
+        Worker["CAD File Worker<br/>including CAD Parser"]
         Migrate["Database Migration Service<br/>Alembic"]
         DB[("PostgreSQL<br/>Application Data + pgvector")]
         MinIO[("MinIO<br/>CAD Files + Derived Artifacts")]
 
-        Nginx -->|"Proxies API requests"| API
+        Nginx -->|"Frontend requests"| Frontend
+        Nginx -->|"API requests /api/*"| API
+
+        Frontend -->|"API calls (via Nginx)"| API
+
         API -->|"Dispatches CAD processing task"| Worker
         API -->|"Read / write structured data"| DB
         API -->|"Store / retrieve objects"| MinIO
+
         Worker -->|"Read source CAD / write results"| MinIO
         Worker -->|"Persist extracted structures"| DB
+
         Migrate -->|"Apply schema migrations"| DB
     end
 
+    subgraph Providers["LLM Providers / Inference Endpoints"]
+        ProviderConnection["Provider Integrations"]
+        ProviderConnection --> OpenAI["OpenAI"]
+        ProviderConnection --> Anthropic["Anthropic"]
+        ProviderConnection --> Google["Google Gemini"]
+        ProviderConnection --> Mistral["Mistral"]
+        ProviderConnection --> Ollama["Ollama"]
+        ProviderConnection --> Azure["Azure OpenAI"]
+        ProviderConnection --> Hetzner["Hetzner Inference<br/>Experimental"]
+    end
+
     Browser -->|"HTTP / HTTPS"| Nginx
-    Nginx -->|"Serves frontend assets"| Browser
+    Frontend -->|"Frontend application response"| Nginx
+    Nginx -->|"Returns response"| Browser
+
+    Adapter --> ProviderConnection
 
     classDef client fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     classDef service fill:#fff3e0,stroke:#ef6c00,color:#4e342e
     classDef data fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef provider fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
 
     class User,Browser client
-    class Nginx,API,LLM,Worker,Migrate service
+    class Nginx,Frontend,API,Adapter,Worker,Migrate service
     class DB,MinIO data
+    class ProviderConnection,OpenAI,Anthropic,Google,Mistral,Ollama,Azure,Hetzner provider
 ```
 
 The diagram shows the logical service relationships. It is not a deployment topology or a statement that every optional feature is complete. The browser communicates with the application through the web entry point; backend services communicate with PostgreSQL and MinIO over the internal service network.
