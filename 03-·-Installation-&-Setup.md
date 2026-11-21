@@ -17,7 +17,7 @@ Clone the project repository and navigate into the project directory.
 
 The application uses environment variables for local configuration.
 
-Create your local `.env` file by copying the provided `.env.example`:
+Create your local `.env` file by copying the provided `.env.example`.
 
 Open the `.env` file and configure the required values.
 
