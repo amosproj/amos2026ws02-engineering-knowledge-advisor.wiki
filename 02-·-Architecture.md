@@ -54,7 +54,7 @@ flowchart TB
             API <-->|"SQL queries / results"| DB
             API <-->|"Object operations"| MinIO
 
-            Worker <-->|"Store CAD and GLB"| MinIO
+            Worker <-->|"Store/read CAD and store GLB"| MinIO
             Worker <-->|"SQL queries / results"| DB
 
             Migrate -->|"Apply schema migrations"| DB
