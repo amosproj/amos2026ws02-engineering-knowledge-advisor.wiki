@@ -1,6 +1,6 @@
 # Engineering Knowledge Advisor
 
-The Engineering Knowledge Advisor is a web application designed to organize, manage, and retrieve engineering knowledge from CAD files and other knowledge sources.
+The Engineering Knowledge Advisor (EKA) is a web application designed to organize, manage, and retrieve engineering knowledge from CAD files and other knowledge sources.
 
 Our goal is to make engineering information easier to access, understand, and reuse.
 
