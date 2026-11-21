@@ -1,5 +1,3 @@
-# 02 · Architecture
-
 ## 1. Purpose and Scope
 
 This page describes how the Engineering Knowledge Advisor (EKA) is structured as a system: its architectural boundaries, service relationships, communication paths, and main data flows.
