@@ -59,6 +59,8 @@ flowchart TB
             Migrate -->|"Apply schema migrations"| DB
         end
 
+        Runtime ~~~ Providers
+
         subgraph Providers["LLM Providers / Inference Endpoints"]
             direction TB
             ProviderConnection["Provider Integrations"]
@@ -71,20 +73,21 @@ flowchart TB
             Hetzner["Hetzner Inference<br/>Experimental"]
 
             ProviderConnection --> OpenAI
-            ProviderConnection --> Anthropic
-            ProviderConnection --> Google
-            ProviderConnection --> Mistral
-            ProviderConnection --> Ollama
-            ProviderConnection --> Azure
-            ProviderConnection --> Hetzner
+            OpenAI ~~~ Anthropic
+            Anthropic ~~~ Google
+            Google ~~~ Mistral
+            Mistral ~~~ Ollama
+            Ollama ~~~ Azure
+            Azure ~~~ Hetzner
         end
     end
 
     Browser -->|"HTTP / HTTPS"| Nginx
     Frontend -->|"Frontend application response"| Nginx
     Nginx -->|"Returns response"| Browser
-
     Adapter --> ProviderConnection
+
+    style Layout fill:none,stroke:none
 
     classDef client fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     classDef service fill:#fff3e0,stroke:#ef6c00,color:#4e342e
