@@ -9,12 +9,13 @@ https://github.com/user-attachments/assets/f2ef7ee5-257a-4a13-8c14-6292911ef833
    - **Database Migration:** The `migrate` service runs Alembic migrations automatically to bring the schema up to date
    - **Application Services:** Once migrations complete, the CAD file worker (`worker`), backend API (`api`), and frontend (`web`) start up
 
-# Precommithooks
+# Pre-commit Hooks
 Pre-commit hooks run automatically whenever a developer attempts to commit changes locally, enforcing:
 - **SBOM Synchronization:** Verifies that the CycloneDX Software Bill of Materials manifests (`web.cdx.json` and `api.cdx.json`) match current dependencies
 - **Tooling Version Sync:** Checks that Python, `uv`, and `npm` versions are aligned across the project
 - **Code Quality:** Runs linting and auto-formatting checks (`eslint` / `prettier` on `web`, and Python linters/formatters on `api`) before allowing the commit to proceed
 - **Automated Test Execution:** Runs `pytest` across backend services (including the LLM adapter integration and CAD file parser)
+Does not include frontend tests / vitest and frontened linting / eslint.
 
 # Testing
 - **Backend Integration Tests (`pytest`):**
