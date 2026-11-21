@@ -35,7 +35,7 @@ flowchart TB
 
             subgraph Backend["Backend API Container"]
                 direction TB
-                API["FastAPI Application"]
+                API["FastAPI"]
                 Adapter["LLM Adapter"]
                 API --- Adapter
             end
