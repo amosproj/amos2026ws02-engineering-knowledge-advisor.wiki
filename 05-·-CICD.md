@@ -15,6 +15,7 @@ Pre-commit hooks run automatically whenever a developer attempts to commit chang
 - **Tooling Version Sync:** Checks that Python, `uv`, and `npm` versions are aligned across the project
 - **Code Quality:** Runs linting and auto-formatting checks (`eslint` / `prettier` on `web`, and Python linters/formatters on `api`) before allowing the commit to proceed
 - **Automated Test Execution:** Runs `pytest` across backend services (including the LLM adapter integration and CAD file parser)
+
 Does not include frontend tests / vitest and frontened linting / eslint.
 
 # Testing
