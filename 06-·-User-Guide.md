@@ -2,7 +2,7 @@
 
 The diagram below illustrates the full user journey across managing machines, importing CAD files, and capturing engineering knowledge.
 
-<img width="1600" alt="image" src="https://github.com/user-attachments/assets/69767161-ac8a-44b3-b008-fd8ee63c8f44" />
+<img width="5900" alt="image" src="https://github.com/user-attachments/assets/abec8940-2c8c-40b8-8e83-c9d8499304ad" />
 
 ### Managing Machines & Importing CAD Files
 
