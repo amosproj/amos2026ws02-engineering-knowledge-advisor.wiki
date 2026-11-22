@@ -1,9 +1,3 @@
-### Overview: End-to-End User Flow
-
-The diagram below illustrates the full user journey across managing machines, importing CAD files, and capturing engineering knowledge.
-
-<img width="5900" alt="image" src="https://github.com/user-attachments/assets/abec8940-2c8c-40b8-8e83-c9d8499304ad" />
-
 ### Managing Machines & Importing CAD Files
 
 Navigate to **Machines** to view existing entries, create new machines, or upload 3D CAD files.
