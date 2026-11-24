@@ -42,7 +42,7 @@ The Engineering Knowledge Advisor uses a containerized service architecture orch
   - Reads uploaded 3D CAD exchange files (`.stp` / `.step`) from object storage and extracts the assembly hierarchy and component metadata
   - Parses the STEP files and processes them
   - Converts STEP file to GLB file for frontend machine view
-- **Key Technologies:** Python, `cadquery-ocp` (OpenCascade Python bindings), `numpy`, SQLAlchemy 2, and `boto3`.
+- **Key Technologies:** Python, `cadquery-ocp` (OpenCascade Python bindings), `numpy`, SQLAlchemy 2,`vtk` and `boto3`.
 
 ## Database Migration Service (`migrate`)
 - **Responsibilities:**
